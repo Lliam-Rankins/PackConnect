@@ -14,6 +14,7 @@ from course_qa import create_course_qa_blueprint
 from community import create_community_blueprint
 from meetings import create_meetings_blueprint
 from recovery import create_recovery_blueprint
+from live_updates import create_realtime_blueprint
 from lifecycle import lock_students
 from availability import availability_payload, workload_join, availability_columns, availability_status_sql
 from course_catalog import COURSE_TITLES, course_key, course_label, matching_title_codes
@@ -75,6 +76,7 @@ app.register_blueprint(create_community_blueprint(get_db))
 app.register_blueprint(create_course_qa_blueprint(get_db))
 app.register_blueprint(create_meetings_blueprint(get_db))
 app.register_blueprint(create_recovery_blueprint(get_db))
+app.register_blueprint(create_realtime_blueprint(get_db))
 
 
 def normalize_courses(courses):

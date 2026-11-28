@@ -3,6 +3,7 @@ import { api, json } from './messagingApi'
 import './Messaging.css'
 import MeetingPanel from './MeetingPanel'
 import { ReportForm } from './Community'
+import { isConnected, subscribe } from './realtime'
 import { AdviceReviewForm } from './AdvisorReviews'
 
 export function ConnectionRequestForm({
@@ -283,39 +284,63 @@ export function Conversation({ requestId, user }) {
     const controller = new AbortController()
     let cursor = 0
     let timer
-    async function poll() {
+    let running = false
+    let again = false
+
+    async function load() {
+      if (running) {
+        again = true
+        return
+      }
+      running = true
+      clearTimeout(timer)
+      let failed = false
       try {
-        const data = await api(
-          `/api/requests/${requestId}/messages?after_id=${cursor}`,
-          { signal: controller.signal },
-        )
-        if (controller.signal.aborted) return
-        setRecord(data.request)
-        setError('')
-        if (data.messages.length) {
-          cursor = data.messages[data.messages.length - 1].id
-          setMessages((previous) =>
-            [
-              ...new Map(
-                [...previous, ...data.messages].map((m) => [m.id, m]),
-              ).values(),
-            ].sort((a, b) => a.id - b.id),
+        let more
+        do {
+          const data = await api(
+            `/api/requests/${requestId}/messages?after_id=${cursor}`,
+            { signal: controller.signal },
           )
-        }
-        setLoading(false)
-        timer = setTimeout(poll, data.has_more ? 0 : 3000)
-      } catch (err) {
-        if (!controller.signal.aborted) {
-          setError(err.message)
+          if (controller.signal.aborted) return
+          setRecord(data.request)
+          setError('')
+          if (data.messages.length) {
+            cursor = data.messages[data.messages.length - 1].id
+            setMessages((previous) =>
+              [
+                ...new Map(
+                  [...previous, ...data.messages].map((m) => [m.id, m]),
+                ).values(),
+              ].sort((a, b) => a.id - b.id),
+            )
+          }
           setLoading(false)
-          timer = setTimeout(poll, 5000)
-        }
+          more = data.has_more
+        } while (more)
+      } catch (err) {
+        if (controller.signal.aborted) return
+        failed = true
+        setError(err.message)
+        setLoading(false)
+      }
+      running = false
+      if (again) {
+        again = false
+        load()
+      } else {
+        // Polling is the fallback for signals that never arrive.
+        timer = setTimeout(load, isConnected() ? 30000 : failed ? 5000 : 3000)
       }
     }
-    poll()
+
+    const unsubscribe = subscribe(load)
+    load()
+
     return () => {
       controller.abort()
       clearTimeout(timer)
+      unsubscribe()
     }
   }, [requestId])
   useEffect(() => {

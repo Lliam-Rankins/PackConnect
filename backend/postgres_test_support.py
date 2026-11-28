@@ -2,6 +2,7 @@
 
 import os
 import unittest
+from unittest.mock import patch
 
 import app as portal
 from common.temp_schema import create_schema, drop_schema, require_local_database
@@ -16,6 +17,10 @@ class PostgresTestCase(unittest.TestCase):
         self.original_url = portal.app.config.get("SUPABASE_DB_URL")
         portal.app.config["SUPABASE_DB_URL"] = database_url
         self.addCleanup(self.restore_database)
+        # A developer's backend/.env must not make tests call a real Supabase project.
+        realtime_off = patch.dict(os.environ, {"SUPABASE_SECRET_KEY": ""})
+        realtime_off.start()
+        self.addCleanup(realtime_off.stop)
         self.original_embedder = portal.app.config.get("EMBEDDER")
         portal.app.config["EMBEDDER"] = FakeEmbedder()
         self.addCleanup(portal.app.config.__setitem__, "EMBEDDER", self.original_embedder)

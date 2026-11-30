@@ -1,0 +1,115 @@
+1
+00:00:00,500 --> 00:00:05,571
+PackConnect helps NC State students find a peer who has already taken their course.
+
+2
+00:00:05,671 --> 00:00:10,870
+We took over another team's project at the fork point, commit 0728c35, and extended it without rewriting it.
+
+3
+00:00:12,820 --> 00:00:15,630
+Here is what we inherited. It all still works.
+
+4
+00:00:15,730 --> 00:00:20,887
+Blocking and reporting, meeting proposals, and password recovery came with it too.
+
+5
+00:00:22,640 --> 00:00:29,269
+Students sign in, search by course code, and open a peer's profile, which shows their availability limits.
+
+6
+00:00:29,369 --> 00:00:35,742
+They send advice requests, chat privately once a request is accepted, and get in-app notifications.
+
+7
+00:00:43,390 --> 00:00:45,859
+Since the fork, we added four features.
+
+8
+00:00:47,610 --> 00:00:56,095
+First, finding an advisor. Search now takes a course title as well as a code: "software engineering" suggests CSC 510.
+
+9
+00:00:59,410 --> 00:01:06,977
+The original search lists everyone who took the course in alphabetical order, so the best person for your problem can be buried.
+
+10
+00:01:07,630 --> 00:01:12,765
+Now you also say what you need help with. Casey types "slow database queries".
+
+11
+00:01:12,865 --> 00:01:19,494
+Advisors are ranked by keywords and meaning, then adjusted for ratings, helpful answers, and free slots.
+
+12
+00:01:19,594 --> 00:01:26,137
+Marcus, who lists slow queries and indexing, comes first, with a Best match badge and chips that say why.
+
+13
+00:01:27,090 --> 00:01:33,505
+We measured this on synthetic data: 120 requests and 180 advisors.
+
+14
+00:01:33,605 --> 00:01:42,730
+A suitable advisor is in the top three for 68.3% of requests with ranked matching, against 21.7% for the original course search.
+
+15
+00:01:44,380 --> 00:01:49,771
+Second, a course question board, so advice no longer stays inside private chats.
+
+16
+00:01:49,871 --> 00:01:55,198
+Casey asks how to find out why a query is slow in a CSC 540 project.
+
+17
+00:01:57,280 --> 00:01:59,962
+Marcus, who has taken that course, answers.
+
+18
+00:02:04,720 --> 00:02:10,474
+Casey marks the answer as helpful. Anyone signed in can search the board and find it later.
+
+19
+00:02:14,700 --> 00:02:19,750
+Third, live messaging. Casey, on the left, sends Marcus an advice request.
+
+20
+00:02:24,600 --> 00:02:29,053
+Marcus's bell lights up in under a second. He opens it and accepts.
+
+21
+00:02:38,500 --> 00:02:46,366
+The original app reloaded open chats every three seconds. Now each message shows up on the other screen in under a second.
+
+22
+00:02:46,466 --> 00:02:54,481
+The server sends a Supabase signal with no message content; the browser then fetches the update through our own Flask API.
+
+23
+00:02:55,130 --> 00:03:02,015
+Fourth, course feedback. When the advice is done, Casey completes the request, then rates it and leaves a comment.
+
+24
+00:03:07,830 --> 00:03:11,344
+The review appears on Marcus's profile, tied to the course.
+
+25
+00:03:13,260 --> 00:03:22,342
+How do we know the old parts still work? On the combined build, all 103 frontend tests pass, and lint and the production build are clean.
+
+26
+00:03:22,442 --> 00:03:29,924
+The 45 backend tests that need no database run with no failures, and the 16 evaluation tests pass.
+
+27
+00:03:30,024 --> 00:03:33,005
+Continuous integration passed on our branches.
+
+28
+00:03:33,105 --> 00:03:42,656
+Since the fork, we added 195 tests: 51 frontend, 128 backend, and 16 for the evaluation.
+
+29
+00:03:44,610 --> 00:03:49,169
+PackConnect: find the right peer, learn from their answers, and rate the advice.

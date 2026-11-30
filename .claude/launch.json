@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "demo-api", "runtimeExecutable": "/home/rudraksh/Code/Class/SE/PackConnect/.venv/bin/python", "runtimeArgs": ["/tmp/claude-1000/-home-rudraksh-Code-Class-SE-PackConnect/44879192-0f8e-476d-b2f6-09fcb955cfef/scratchpad/video/serve.py"], "port": 5000},
+    {"name": "demo-web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "/tmp/claude-1000/-home-rudraksh-Code-Class-SE-PackConnect/44879192-0f8e-476d-b2f6-09fcb955cfef/scratchpad/app/frontend", "run", "dev", "--", "--port", "5173", "--strictPort", "--host", "127.0.0.1"], "port": 5173}
+  ]
+}

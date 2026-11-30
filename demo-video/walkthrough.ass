@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,44,&H00FFFFFF,&H00FFFFFF,&H38141820,&H38141820,0,0,0,0,100,100,0,0,3,14,0,2,260,260,44,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:05.57,Cap,,0,0,0,,PackConnect helps NC State students find a peer who has already taken their course.
+Dialogue: 0,0:00:05.67,0:00:10.87,Cap,,0,0,0,,We took over another team's project at the fork point, commit 0728c35, and extended it without rewriting it.
+Dialogue: 0,0:00:12.82,0:00:15.63,Cap,,0,0,0,,Here is what we inherited. It all still works.
+Dialogue: 0,0:00:15.73,0:00:20.89,Cap,,0,0,0,,Blocking and reporting, meeting proposals, and password recovery came with it too.
+Dialogue: 0,0:00:22.64,0:00:29.27,Cap,,0,0,0,,Students sign in, search by course code, and open a peer's profile, which shows their availability limits.
+Dialogue: 0,0:00:29.37,0:00:35.74,Cap,,0,0,0,,They send advice requests, chat privately once a request is accepted, and get in-app notifications.
+Dialogue: 0,0:00:43.39,0:00:45.86,Cap,,0,0,0,,Since the fork, we added four features.
+Dialogue: 0,0:00:47.61,0:00:56.09,Cap,,0,0,0,,First, finding an advisor. Search now takes a course title as well as a code: "software engineering" suggests CSC 510.
+Dialogue: 0,0:00:59.41,0:01:06.98,Cap,,0,0,0,,The original search lists everyone who took the course in alphabetical order, so the best person for your problem can be buried.
+Dialogue: 0,0:01:07.63,0:01:12.77,Cap,,0,0,0,,Now you also say what you need help with. Casey types "slow database queries".
+Dialogue: 0,0:01:12.87,0:01:19.49,Cap,,0,0,0,,Advisors are ranked by keywords and meaning, then adjusted for ratings, helpful answers, and free slots.
+Dialogue: 0,0:01:19.59,0:01:26.14,Cap,,0,0,0,,Marcus, who lists slow queries and indexing, comes first, with a Best match badge and chips that say why.
+Dialogue: 0,0:01:27.09,0:01:33.51,Cap,,0,0,0,,We measured this on synthetic data: 120 requests and 180 advisors.
+Dialogue: 0,0:01:33.61,0:01:42.73,Cap,,0,0,0,,A suitable advisor is in the top three for 68.3% of requests with ranked matching, against 21.7% for the original course search.
+Dialogue: 0,0:01:44.38,0:01:49.77,Cap,,0,0,0,,Second, a course question board, so advice no longer stays inside private chats.
+Dialogue: 0,0:01:49.87,0:01:55.20,Cap,,0,0,0,,Casey asks how to find out why a query is slow in a CSC 540 project.
+Dialogue: 0,0:01:57.28,0:01:59.96,Cap,,0,0,0,,Marcus, who has taken that course, answers.
+Dialogue: 0,0:02:04.72,0:02:10.47,Cap,,0,0,0,,Casey marks the answer as helpful. Anyone signed in can search the board and find it later.
+Dialogue: 0,0:02:14.70,0:02:19.75,Cap,,0,0,0,,Third, live messaging. Casey, on the left, sends Marcus an advice request.
+Dialogue: 0,0:02:24.60,0:02:29.05,Cap,,0,0,0,,Marcus's bell lights up in under a second. He opens it and accepts.
+Dialogue: 0,0:02:38.50,0:02:46.37,Cap,,0,0,0,,The original app reloaded open chats every three seconds. Now each message shows up on the other screen in under a second.
+Dialogue: 0,0:02:46.47,0:02:54.48,Cap,,0,0,0,,The server sends a Supabase signal with no message content; the browser then fetches the update through our own Flask API.
+Dialogue: 0,0:02:55.13,0:03:02.01,Cap,,0,0,0,,Fourth, course feedback. When the advice is done, Casey completes the request, then rates it and leaves a comment.
+Dialogue: 0,0:03:07.83,0:03:11.34,Cap,,0,0,0,,The review appears on Marcus's profile, tied to the course.
+Dialogue: 0,0:03:13.26,0:03:22.34,Cap,,0,0,0,,How do we know the old parts still work? On the combined build, all 103 frontend tests pass, and lint and the production build are clean.
+Dialogue: 0,0:03:22.44,0:03:29.92,Cap,,0,0,0,,The 45 backend tests that need no database run with no failures, and the 16 evaluation tests pass.
+Dialogue: 0,0:03:30.02,0:03:33.00,Cap,,0,0,0,,Continuous integration passed on our branches.
+Dialogue: 0,0:03:33.10,0:03:42.66,Cap,,0,0,0,,Since the fork, we added 195 tests: 51 frontend, 128 backend, and 16 for the evaluation.
+Dialogue: 0,0:03:44.61,0:03:49.17,Cap,,0,0,0,,PackConnect: find the right peer, learn from their answers, and rate the advice.

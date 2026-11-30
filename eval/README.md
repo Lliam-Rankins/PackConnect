@@ -1,5 +1,7 @@
 # M0 evaluation: ranked advisor matching
 
+Chat delivery latency is measured separately: see [`chat_latency.md`](chat_latency.md).
+
 M0 asks whether ranked advisor matching finds suitable advisors better than
 today's course-only search, and whether the hybrid ranker beats keyword-only
 ranking. The data is synthetic, generated from hidden labels, so results show how
